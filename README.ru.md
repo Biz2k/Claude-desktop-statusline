@@ -2,7 +2,7 @@
 
 🌐 [English](README.md) | **Русский**
 
-Мод Claude Code (`desktop-statusband`): компактная строка состояния над полем ввода во вкладке **Code
+Мод Claude Code (`desktop-statusline`): компактная строка состояния над полем ввода во вкладке **Code
 приложения Claude Desktop**, где CLI-скрипт `statusLine` не запускается.
 
 Основан на [`desktop-statusline`](https://github.com/centminmod/claude-plugins/tree/master/plugins/desktop-statusline)
@@ -28,18 +28,18 @@
 
 ```
 /plugin marketplace add Biz2k/Claude-desktop-statusline
-/plugin install desktop-statusband@biz2k
+/plugin install desktop-statusline@biz2k
 ```
 
 Из локальной копии:
 
 ```bash
 claude plugin marketplace add "<путь к папке>"
-claude plugin install desktop-statusband@biz2k
+claude plugin install desktop-statusline@biz2k
 ```
 
 Строка появится в новой сессии (или после перезапуска приложения). Если установлен
-и исходный `desktop-statusline`, отключите его, иначе строк будет две.
+и исходный `desktop-statusline@centminmod`, отключите его, иначе строк будет две.
 
 ## Настройки
 

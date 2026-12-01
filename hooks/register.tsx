@@ -3,14 +3,14 @@ import type { EngineInterface, ModelUsage, ProcessRunResult, Register } from 'cl
 
 import type { Limit, Snapshot } from '../types'
 
-const snapshot = atom({ plugin: 'desktop-statusband', key: 'snap' } as const, null)
-const warned = atom({ plugin: 'desktop-statusband', key: 'warned' } as const, [])
-const lastTurn = atom({ plugin: 'desktop-statusband', key: 'lastTurn' } as const, null)
-const compactions = atom({ plugin: 'desktop-statusband', key: 'compactions' } as const, null)
+const snapshot = atom({ plugin: 'desktop-statusline', key: 'snap' } as const, null)
+const warned = atom({ plugin: 'desktop-statusline', key: 'warned' } as const, [])
+const lastTurn = atom({ plugin: 'desktop-statusline', key: 'lastTurn' } as const, null)
+const compactions = atom({ plugin: 'desktop-statusline', key: 'compactions' } as const, null)
 // The plan limits as the desktop app's own usage card has them; null until it answered.
-const plan = atom({ plugin: 'desktop-statusband', key: 'plan' } as const, null)
+const plan = atom({ plugin: 'desktop-statusline', key: 'plan' } as const, null)
 // The PC's offset from UTC in minutes, asked of Windows: the module's own clock may be in UTC.
-const zone = atom({ plugin: 'desktop-statusband', key: 'zone' } as const, null)
+const zone = atom({ plugin: 'desktop-statusline', key: 'zone' } as const, null)
 
 const REFRESH_MS = 60_000
 const PLAN_POLL_MS = 5_000

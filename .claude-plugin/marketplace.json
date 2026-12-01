@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "desktop-statusband",
+      "name": "desktop-statusline",
       "source": "./",
       "description": "Status band above the prompt in the Claude Desktop app's Code tab, in Russian: context meter with a /compact button that takes the bar's warning colour, compactions, prompt-cache hit and TTL countdown, idle time, 5-hour and weekly plan limit meters with reset countdowns, running agents. Draws only on the desktop surface. Based on desktop-statusline by George Liu.",
       "version": "0.2.0",

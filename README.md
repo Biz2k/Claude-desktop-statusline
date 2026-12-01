@@ -2,7 +2,7 @@
 
 🌐 **English** | [Русский](README.ru.md)
 
-A Claude Code mod (`desktop-statusband`) that draws a compact status band above the prompt in the
+A Claude Code mod (`desktop-statusline`) that draws a compact status band above the prompt in the
 **Claude Desktop app's Code tab**, where the CLI `statusLine` script never runs.
 The interface is in Russian for now.
 
@@ -30,18 +30,18 @@ From this repository as a plugin marketplace:
 
 ```
 /plugin marketplace add Biz2k/Claude-desktop-statusline
-/plugin install desktop-statusband@biz2k
+/plugin install desktop-statusline@biz2k
 ```
 
 From a local clone:
 
 ```bash
 claude plugin marketplace add "<path to the clone>"
-claude plugin install desktop-statusband@biz2k
+claude plugin install desktop-statusline@biz2k
 ```
 
 Start a new session (or restart the desktop app) to see the band. If the original
-`desktop-statusline` is installed too, disable it, or two bands are drawn.
+`desktop-statusline@centminmod` is installed too, disable it, or two bands are drawn.
 
 ## Options
 
