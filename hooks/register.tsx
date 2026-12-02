@@ -396,7 +396,7 @@ export const register: Register = (on, options) => {
       }
       if (!e.props.isWorking) activity.push({ text: `⏳ ${ago(idleMs)}` })
     }
-    // The context bar is as long as a limit bar, shorter when the parts after it need the room.
+    // The context bar takes the room its row leaves, shorter when the parts after it need it.
     // In a narrow window the parts that do not fit beside the shortest bar go to rows of their own.
     const partPx = (a: { text: string }) => (a.text.length + 3) * CHAR_PX
     const beside: typeof activity = []
@@ -417,7 +417,9 @@ export const register: Register = (on, options) => {
     }
     const activityPx = beside.reduce((sum, a) => sum + partPx(a), 0)
     const contextRoomPx = Math.floor(availPx - fixedPx - used.length * CHAR_PX - activityPx - COMPACT_PX)
-    const contextBar = Math.max(40, Math.min(limitBar, contextRoomPx))
+    // Sized by its own row alone, not by the limit bars: as long as that row leaves room for, up
+    // to MAX_BAR_PX. The limit bars below keep their own width, the same for both.
+    const contextBar = Math.max(40, Math.min(MAX_BAR_PX, contextRoomPx))
     // Running agents get rows of their own (description truncated, type kept), so a
     // long description never runs off the "Last turn" line.
     const agentRows = snap.agents.slice(0, AGENT_ROWS)
