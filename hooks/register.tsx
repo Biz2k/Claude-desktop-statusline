@@ -451,16 +451,29 @@ export const register: Register = (on, options) => {
           </Box>
           {/* Runs /compact as if typed; queued until the running turn ends. */}
           <Box marginLeft={2} flexShrink={0}>
-            {/* plain: one text line high (the desktop's chrome button is taller). The desktop draws
+            {/* A pill: a plain Button (one text line high) in a round-bordered Box. The desktop draws
                 a Button's label alone, without its children's colours, so from COMPACT_AT the
-                signal is the bar's colour behind the button. */}
-            {(snap.contextPercent ?? 0) >= COMPACT_AT ? (
-              <Box backgroundColor={barColor(snap.contextPercent ?? 0)}>
-                <Button key="compact" label="/compact" plain onPress={() => void $.command.run({ command: 'compact' })} />
-              </Box>
-            ) : (
-              <Button key="compact" label="/compact" plain dimColor onPress={() => void $.command.run({ command: 'compact' })} />
-            )}
+                signal is the border in the bar's colour. */}
+            {(() => {
+              const isDue = (snap.contextPercent ?? 0) >= COMPACT_AT
+              return (
+                <Box
+                  borderStyle="round"
+                  borderColor={isDue ? barColor(snap.contextPercent ?? 0) : undefined}
+                  borderDimColor={!isDue}
+                  paddingX={0}
+                  paddingY={0}
+                >
+                  <Button
+                    key="compact"
+                    label="/compact"
+                    plain
+                    dimColor={!isDue}
+                    onPress={() => void $.command.run({ command: 'compact' })}
+                  />
+                </Box>
+              )
+            })()}
           </Box>
         </Box>
         {below.map(row => (
