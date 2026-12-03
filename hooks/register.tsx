@@ -28,13 +28,13 @@ const PERCENT_CELLS = 5
 const DETAIL_GAP = 2
 const METER_GAP = 3
 const AGENT_ROWS = 3
-// Desktop metrics in CSS px, measured from screenshots of the band: a Box `width` cell, one
-// column of `bodyColumns`, and an average glyph of the band's proportional font. Bars are SVG
-// in px, so the limits row is fitted in px, keeping 5% spare for the estimate.
-const CELL_PX = 15
-const COL_PX = 12.5
-const CHAR_PX = 13
-const SPARE = 0.95
+// Desktop metrics in CSS px, calibrated against the SVG bars (whose width is exact px): a Box
+// `width` cell, one column of `bodyColumns`, and an average glyph of the band's proportional
+// font (6.5 px measured, 7 kept for safety). Everything is fitted in the same px as the bars.
+const CELL_PX = 7.5
+const COL_PX = 7.75
+const CHAR_PX = 7
+const SPARE = 0.97
 const MIN_BAR_PX = 60
 const MAX_BAR_PX = 180
 
@@ -46,12 +46,15 @@ const tokens = (n: number) =>
 
 // Drawn as an image, so it cannot follow the theme: a translucent track reads on light and dark.
 // Room the /compact button takes at the right end of the context row.
-const COMPACT_PX = 100
+const COMPACT_PX = 95
 
 // The bar's fill: blue, amber from 80%, red from 95%. The /compact button takes the same
 // colour from 80%, so it lights up when compacting is due.
 const barColor = (percent: number) => (percent >= 95 ? '#e5484d' : percent >= 80 ? '#e0a030' : '#2f7de1')
 const COMPACT_AT = 80
+// The pill's border before compacting is due: the same frame, in the bar track's grey, so the
+// button keeps one size and only its colour changes.
+const COMPACT_IDLE_BORDER = '#808080'
 
 const bar = (percent: number, width: number) => {
   const fill = barColor(percent)
@@ -461,8 +464,7 @@ export const register: Register = (on, options) => {
               return (
                 <Box
                   borderStyle="round"
-                  borderColor={isDue ? barColor(snap.contextPercent ?? 0) : undefined}
-                  borderDimColor={!isDue}
+                  borderColor={isDue ? barColor(snap.contextPercent ?? 0) : COMPACT_IDLE_BORDER}
                   paddingX={0}
                   paddingY={0}
                 >
