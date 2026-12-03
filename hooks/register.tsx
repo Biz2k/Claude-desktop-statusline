@@ -458,13 +458,15 @@ export const register: Register = (on, options) => {
           <Box marginLeft={2} flexShrink={0}>
             {/* A pill: a plain Button (one text line high) in a round-bordered Box. The desktop draws
                 a Button's label alone, without its children's colours, so from COMPACT_AT the
-                signal is the border in the bar's colour. */}
+                signal is the border in the bar's colour. overflow="hidden" clips the button's hover
+                background to the rounded border, which it otherwise pokes past at the corners. */}
             {(() => {
               const isDue = (snap.contextPercent ?? 0) >= COMPACT_AT
               return (
                 <Box
                   borderStyle="round"
                   borderColor={isDue ? barColor(snap.contextPercent ?? 0) : COMPACT_IDLE_BORDER}
+                  overflow="hidden"
                   paddingX={0}
                   paddingY={0}
                 >
